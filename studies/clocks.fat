@@ -1,0 +1,30 @@
+fatlib "cell-clocks-1"
+
+source clocks using snapshot
+  url "https://zenodo.org/records/14774038"
+  file "metrics.json" sha256 "b85685ca334fe8e1a92494c035b97a3ad382286ac65b15dae3513a99c4a9eaae"
+  assume "Only unperturbed cycling hTERT-RPE1 wells enter; drug-treated tracks (test_drugged.zip) are excluded."
+  assume "Validation holds out one entire well at a time across 9 wells; complete-track selection excludes censored long cycles."
+  assume "Zenodo 14774038 lacks sister links and 3D nuclear volumes and does not replicate the Allen hiPSC sister-volume test."
+  assume "Published FUCCI label arrays are per-track [0, 1] rescaled; shape models use only positive-affine-invariant early-window features."
+
+claim per-track-norm "More than 95% of tracks hit min 0 and max 1 within 1e-6 in both FUCCI channels over the full cycle."
+  from clocks share audit.per_track_minmax_01.both_exact / audit.per_track_minmax_01.total > 95%
+claim shape-beats-base-mean "Across 9 held-out wells, the affine-invariant 1-hour shape model lowers mean well MAE versus baseline."
+  from clocks clock_1h.summary.base_mae > clock_1h.summary.shape_mae
+claim shape-beats-base-ci "The 95% well-bootstrap interval for mean 1-hour affine-invariant MAE reduction lies above zero."
+  from clocks interval clock_1h.summary.gain_shape_ci above 0
+claim shape-majority-wells "The affine-invariant 1-hour shape model beats the baseline in more than half of the 9 held-out wells."
+  from clocks share clock_1h.summary.shape_wells_improved / counts.wells > 50%
+claim shape-test-well "On designated control well 0303, the affine-invariant 1-hour shape model beats the baseline."
+  from clocks clock_1h.summary.test_0303_base_mae > clock_1h.summary.test_0303_shape_mae
+claim primary-confirmed "First-hour shape passed the four planned checks against the training mean across nine wells."
+  all(shape-beats-base-mean, shape-beats-base-ci, shape-majority-wells, shape-test-well)
+claim raw-beats-shape-ci "The interval favors full-track-normalized levels over shape for the first hour. This comparison cannot isolate leakage."
+  from clocks interval clock_1h.summary.leakage_gap_ci above 0
+claim shape-2h-beats-base-ci "Using the first two hours, the affine-invariant shape model lowers mean well MAE with 95% CI above zero."
+  from clocks interval clock_2h.summary.gain_shape_ci above 0
+claim median-1h "Post hoc. The interval for the one-hour advantage over the training median is above zero."
+  from clocks interval posthoc.median_1h.gain_ci above 0
+claim median-2h "Post hoc. The interval for the two-hour advantage over the training median is above zero."
+  from clocks interval posthoc.median_2h.gain_ci above 0

@@ -1,0 +1,97 @@
+{
+  "families": 168,
+  "flow": {
+    "complete_tracks": 783,
+    "missing_frame": 1,
+    "one_complete": 249,
+    "paired": 257
+  },
+  "medium": {
+    "base": 80.756939,
+    "both": 85.539082,
+    "correct": 85,
+    "decisive": 137,
+    "grandmaternal_n": 3,
+    "joint": 83.848553,
+    "maternal_n": 52,
+    "memory": 76.054575,
+    "place": 89.142815,
+    "size": 85.064846,
+    "three": null,
+    "total": 138,
+    "two": null,
+    "zero": 94.130435
+  },
+  "memory_gain": {
+    "medium": [
+      -3.158989,
+      12.754192
+    ],
+    "small": [
+      -8.560835,
+      10.330569
+    ]
+  },
+  "pooled": {
+    "correct": 158,
+    "decisive": 251,
+    "fixed_mae": 78.955963,
+    "mid": {
+      "correct": 50,
+      "decisive": 76,
+      "total": 78
+    },
+    "near": {
+      "correct": 47,
+      "decisive": 99,
+      "total": 101
+    },
+    "same": {
+      "correct": 122,
+      "decisive": 187,
+      "total": 190
+    },
+    "ties": 5,
+    "total": 256,
+    "volume_ties": 0,
+    "wide": {
+      "correct": 61,
+      "decisive": 76,
+      "total": 77
+    }
+  },
+  "raw_sha256": "d345fabde17cc2ff965d4c58341ccddb16b75de34dfeb1ffd72e70f8b83be0c1",
+  "reference": {
+    "direction": {
+      "estimate": 0.629482,
+      "high": 0.688001,
+      "low": 0.570341
+    },
+    "mean_abs_minutes": {
+      "estimate": 89.824219,
+      "high": 99.521508,
+      "low": 80.749877
+    },
+    "minutes_per_point": {
+      "estimate": 6.196287,
+      "high": 7.642678,
+      "low": 4.730371
+    }
+  },
+  "small": {
+    "base": 65.788208,
+    "both": 77.535892,
+    "correct": 73,
+    "decisive": 114,
+    "grandmaternal_n": 1,
+    "joint": 74.139925,
+    "maternal_n": 56,
+    "memory": 63.16872,
+    "place": 72.930872,
+    "size": 72.799591,
+    "three": null,
+    "total": 118,
+    "two": null,
+    "zero": 84.788136
+  }
+}

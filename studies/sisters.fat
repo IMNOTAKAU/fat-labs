@@ -1,0 +1,69 @@
+fatlib "sister-timing-1"
+
+source sisters using snapshot
+  url "https://pmc.ncbi.nlm.nih.gov/articles/PMC12221235/"
+  file "metrics.json" sha256 "778bdc3f8281deedeb97005560594c78f18d44e5c30e6c6f9a6d85a97ff37693"
+  assume "Two movies of one cell background form the discovery set. Only complete annotated sisters with a common one-hour frame enter."
+  assume "The endpoint is the onset of nuclear envelope breakdown. Direction excludes ties. Size bins are exploratory."
+  assume "MAE is in minutes. Each colony is scored using coefficients from the other. Family resampling conditions on both movies."
+
+claim direction "Across both movies the larger nucleus reached breakdown first in more than half of decisive pairs."
+  from sisters share pooled.correct / pooled.decisive > 50%
+claim family-range "The lower end of the family bootstrap interval for that fraction exceeds half."
+  from sisters reference.direction.low > 0.5
+claim simultaneous "The direction also exceeds half when both sisters formed in the same frame."
+  from sisters share pooled.same.correct / pooled.same.decisive > 50%
+claim near "The larger nucleus led in a majority of decisive pairs below a 5% gap."
+  from sisters share pooled.near.correct / pooled.near.decisive > 50%
+claim middle "The larger nucleus led in a majority of decisive pairs from 5% to under 10%."
+  from sisters share pooled.mid.correct / pooled.mid.decisive > 50%
+claim wide "The larger nucleus led in a majority of decisive pairs at or above a 10% gap."
+  from sisters share pooled.wide.correct / pooled.wide.decisive > 50%
+claim order-small "Small colony. The larger nucleus reached breakdown first in a majority of decisive pairs."
+  from sisters share small.correct / small.decisive > 50%
+claim order-medium "Medium colony. The larger nucleus reached breakdown first in a majority of decisive pairs."
+  from sisters share medium.correct / medium.decisive > 50%
+claim order-both "Both colonies. The larger nucleus reached breakdown first in a majority of decisive pairs."
+  all(order-small, order-medium)
+claim size-small "Small colony. Volume gap reduced timing error versus predicting a tie."
+  from sisters small.zero > small.size
+claim size-medium "Medium colony. Volume gap reduced timing error versus predicting a tie."
+  from sisters medium.zero > medium.size
+claim size-both "Both colonies. Volume gap reduced timing error versus predicting a tie."
+  all(size-small, size-medium)
+claim individual-small "Small colony. Position differences improved on size alone within pairs."
+  from sisters small.size > small.joint
+claim individual-medium "Medium colony. Position differences improved on size alone within pairs."
+  from sisters medium.size > medium.joint
+claim individual-both "Both colonies. Position differences improved on size alone within pairs."
+  all(individual-small, individual-medium)
+claim memory-small "Small colony. Adding maternal duration reduced pair mean error."
+  from sisters small.base > small.memory
+claim memory-medium "Medium colony. Adding maternal duration reduced pair mean error."
+  from sisters medium.base > medium.memory
+claim memory-both "Both colonies. Adding maternal duration reduced pair mean error."
+  all(memory-small, memory-medium)
+claim confidence-small "Small colony. The interval for the maternal improvement lies above zero."
+  from sisters interval memory_gain.small above 0
+claim confidence-medium "Medium colony. The interval for the maternal improvement lies above zero."
+  from sisters interval memory_gain.medium above 0
+claim confidence-both "Both colonies. The interval for the maternal improvement lies above zero."
+  all(confidence-small, confidence-medium)
+claim place-small "Small colony. Position outperformed maternal duration for pair mean timing."
+  from sisters small.memory > small.place
+claim place-medium "Medium colony. Position outperformed maternal duration for pair mean timing."
+  from sisters medium.memory > medium.place
+claim place-both "Both colonies. Position outperformed maternal duration for pair mean timing."
+  all(place-small, place-medium)
+claim combined-small "Small colony. Adding position and maternal duration together beat the baseline."
+  from sisters small.base > small.both
+claim combined-medium "Medium colony. Adding position and maternal duration together beat the baseline."
+  from sisters medium.base > medium.both
+claim combined-both "Both colonies. Adding position and maternal duration together beat the baseline."
+  all(combined-small, combined-medium)
+claim grandmother-small "Small colony. Grandmaternal duration improved on the maternal model."
+  from sisters small.two > small.three
+claim grandmother-medium "Medium colony. Grandmaternal duration improved on the maternal model."
+  from sisters medium.two > medium.three
+claim grandmother-both "Both colonies. Grandmaternal duration improved on the maternal model."
+  all(grandmother-small, grandmother-medium)

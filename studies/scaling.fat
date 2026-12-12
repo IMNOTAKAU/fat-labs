@@ -1,0 +1,46 @@
+fatlib "organelle-scaling-1"
+
+source scaling using snapshot
+  url "https://allencell.s3.amazonaws.com/aics/hipsc_single_cell_image_dataset/metadata.csv?versionId=qZse7rusbKefqkYQt1Ansuntcdr1hK7I"
+  file "metrics.json" sha256 "f26ab9776f46394fa1471c3101f99a991a58922e1816e6a644f05ec0bfd753a4"
+  assume "Imaging plates are the independent units. Plates share one parental cell line, one laboratory and, for most structures, one imaging pipeline."
+  assume "Segmented volumes stand in for physical volumes. Errors in the cell outline affect both cell and organelle volume."
+  assume "The 95% intervals use a delete-one-plate jackknife with a t quantile, without adjustment for multiple structures."
+  assume "The exponents and decision rules were fixed before analysis but after reading the published scaling summary."
+
+claim bulk-rule "For more than half of 12 bulk structures, the 95% interval favors proportional over two-thirds scaling on unseen plates."
+  from scaling share bulk.proportional_interval / bulk.structures > 50%
+claim nuclear-envelope "Two-thirds scaling beats proportional scaling for the nuclear envelope on unseen plates."
+  from scaling interval results.LMNB1.contrast.ci95 above 0
+claim plasma-membrane "Two-thirds scaling beats proportional scaling for the plasma membrane on unseen plates."
+  from scaling results.AAVS1.lower > 0
+claim centrioles "A constant volume beats two-thirds scaling for centrioles on unseen plates."
+  from scaling interval results.CETN2.contrast.ci95 above 0
+claim nucleus "Proportional scaling beats two-thirds scaling for the nucleus on unseen plates."
+  from scaling interval results.nucleus.contrast.ci95 above 0
+claim assigned-map "Every structure class follows the scaling law assigned to it in advance."
+  all(bulk-rule, nuclear-envelope, plasma-membrane, centrioles, nucleus)
+claim microtubules "Proportional scaling beats two-thirds scaling for microtubules on unseen plates."
+  from scaling interval results.TUBA1B.contrast.ci95 above 0
+claim golgi "Proportional scaling beats two-thirds scaling for the Golgi on unseen plates."
+  from scaling interval results.ST6GAL1.contrast.ci95 above 0
+claim lysosomes "Proportional scaling beats two-thirds scaling for lysosomes on unseen plates."
+  from scaling interval results.LAMP1.contrast.ci95 above 0
+claim mitochondria "Proportional scaling beats two-thirds scaling for mitochondria on unseen plates."
+  from scaling interval results.TOMM20.contrast.ci95 above 0
+claim endosomes "Proportional scaling beats two-thirds scaling for endosomes on unseen plates."
+  from scaling interval results.RAB5A.contrast.ci95 above 0
+claim peroxisomes "Proportional scaling beats two-thirds scaling for peroxisomes on unseen plates."
+  from scaling interval results.SLC25A17.contrast.ci95 above 0
+claim er-sec61b "Proportional scaling beats two-thirds scaling for the ER marked by Sec61 beta on unseen plates."
+  from scaling interval results.SEC61B.contrast.ci95 above 0
+claim er-serca2 "Proportional scaling beats two-thirds scaling for the ER marked by SERCA2 on unseen plates."
+  from scaling interval results.ATP2A2.contrast.ci95 above 0
+claim histones "Proportional scaling beats two-thirds scaling for histones on unseen plates."
+  from scaling interval results.HIST1H2BJ.contrast.ci95 above 0
+claim speckles "Proportional scaling beats two-thirds scaling for nuclear speckles on unseen plates."
+  from scaling interval results.SON.contrast.ci95 above 0
+claim nucleoli-gc "Proportional scaling beats two-thirds scaling for the nucleolar granular component on unseen plates."
+  from scaling interval results.NPM1.contrast.ci95 above 0
+claim nucleoli-dfc "Proportional scaling beats two-thirds scaling for the nucleolar dense fibrillar component on unseen plates."
+  from scaling interval results.FBL.contrast.ci95 above 0

@@ -19,3 +19,4 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python replay.py --check
+      - run: python studies/scaling/analyze.py --from-plates

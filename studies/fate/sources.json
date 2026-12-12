@@ -1,0 +1,31 @@
+{
+  "accession": "GSM4185642",
+  "files": {
+    "GSM4185642_stateFate_inVitro_clone_matrix.mtx.gz": {
+      "sha256": "3ec9c54e9b1b53697f2a247609014c903e6670cc28a5cf0d8016810a101a7148",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4185nnn/GSM4185642/suppl/GSM4185642_stateFate_inVitro_clone_matrix.mtx.gz"
+    },
+    "GSM4185642_stateFate_inVitro_gene_names.txt.gz": {
+      "sha256": "0e4513b828461b9ea1c48740a14686d417f06ff0137c4ae61a780a2c4ae0303d",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4185nnn/GSM4185642/suppl/GSM4185642_stateFate_inVitro_gene_names.txt.gz"
+    },
+    "GSM4185642_stateFate_inVitro_metadata.txt.gz": {
+      "sha256": "d98f67d01aa5d9aa3f8000466d6bf19bdb0596ecdc3eb7ef896b6f6ff49b55a2",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4185nnn/GSM4185642/suppl/GSM4185642_stateFate_inVitro_metadata.txt.gz"
+    },
+    "GSM4185642_stateFate_inVitro_normed_counts.mtx.gz": {
+      "sha256": "f0736087e71f039baaa3d735f6fde87f391eb8df89c6a8223593e37ab48e2564",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4185nnn/GSM4185642/suppl/GSM4185642_stateFate_inVitro_normed_counts.mtx.gz"
+    }
+  },
+  "genes": 2000,
+  "permuted_label_auc": {
+    "draws": 20,
+    "max": 0.525637,
+    "mean": 0.497886,
+    "min": 0.450359
+  },
+  "reference_cells": 21376,
+  "series": "GSE140802",
+  "variance_explained_50": 0.157741
+}

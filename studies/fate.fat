@@ -1,0 +1,19 @@
+fatlib "clone-fate-1"
+
+source fate using snapshot
+  url "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4185642"
+  file "metrics.json" sha256 "c61d2edde209264f56d2496b28c075c52d4191417363dc3281bf4591f471edb3"
+  assume "Every label is a clone majority among later cells annotated Neutrophil or Monocyte. A sequenced cell's own fate is never observed."
+  assume "Clones are the resampling unit. Each clone is scored by a model fitted without it, in an expression space built from cells outside every clone."
+  assume "The sister is read two to four days after the day-2 transcriptome. One cytokine cocktail in culture stands in for differentiation. No cause is tested."
+
+claim family-beats-state "A separated sister predicts a clone's later fate better than its day-2 transcriptome does."
+  from fate interval primary.interval above 0
+claim state-beats-chance "The day-2 transcriptome predicts a clone's later fate better than chance."
+  from fate interval state.excess above 0
+claim family-beats-chance "A separated sister predicts a clone's later fate better than chance."
+  from fate interval family.excess above 0
+claim state-beats-gate "The day-2 transcriptome predicts later fate better than the sort gate alone."
+  from fate interval gate.interval above 0
+claim both-informative "State and family each predict later fate better than chance."
+  all(state-beats-chance, family-beats-chance)

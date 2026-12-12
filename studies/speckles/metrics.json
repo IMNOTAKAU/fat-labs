@@ -1,0 +1,52 @@
+{
+  "cells": 2837,
+  "loss": {
+    "3500003829": {
+      "cell_proxy": 0.1144443257,
+      "n": 532,
+      "nuclear_volume": 0.1218927881,
+      "surface": 0.076104475
+    },
+    "3500003831": {
+      "cell_proxy": 0.1130418733,
+      "n": 532,
+      "nuclear_volume": 0.1086987752,
+      "surface": 0.0646218599
+    },
+    "3500003854": {
+      "cell_proxy": 0.0664273219,
+      "n": 278,
+      "nuclear_volume": 0.0674538624,
+      "surface": 0.0414739144
+    },
+    "3500003855": {
+      "cell_proxy": 0.0687827925,
+      "n": 475,
+      "nuclear_volume": 0.0575733611,
+      "surface": 0.0416953434
+    },
+    "3500003872": {
+      "cell_proxy": 0.110163505,
+      "n": 550,
+      "nuclear_volume": 0.121882056,
+      "surface": 0.070331141
+    },
+    "3500003897": {
+      "cell_proxy": 0.1050894897,
+      "n": 470,
+      "nuclear_volume": 0.0924103153,
+      "surface": 0.0678481678
+    }
+  },
+  "mean": {
+    "cell_proxy": 0.0963248847,
+    "nuclear_volume": 0.094985193,
+    "surface": 0.0603458169
+  },
+  "plates": 6,
+  "raw_sha256": "2f8cb56015a4e74d7c40ea542356c123012ff96130cac3068b9dc5908971f8b0",
+  "wins": {
+    "cell_proxy": 6,
+    "nuclear_volume": 6
+  }
+}

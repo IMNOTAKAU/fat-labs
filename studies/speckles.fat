@@ -1,0 +1,21 @@
+fatlib "speckle-geometry-1"
+
+source speckles using snapshot
+  url "https://doi.org/10.1038/s41586-022-05563-7"
+  file "metrics.json" sha256 "584f796fbedb9a707b7c6701f78c9d942ac88804c10e0e1b275668a0e2fe32ab"
+  assume "These 2,837 SON cells reuse six imaging plates from the Viana dataset analyzed in FAT-000006."
+  assume "Loss is mean squared log error averaged equally over held-out plates. Only the offset is fitted."
+  assume "The registered comparisons are descriptive. Shared segmentation errors and plate effects could influence the ranking."
+
+claim proxy-error "Nuclear surface area lowered mean loss versus cell volume raised to the two-thirds power."
+  from speckles mean.cell_proxy > mean.surface
+claim proxy-plates "Nuclear surface area beat the cell proxy on at least four of six plates."
+  from speckles share wins.cell_proxy / plates > 50%
+claim proxy-both "Nuclear surface area beat the cell proxy on mean loss and on a majority of plates."
+  all(proxy-error, proxy-plates)
+claim volume-error "Nuclear surface area lowered mean loss versus nuclear volume."
+  from speckles mean.nuclear_volume > mean.surface
+claim volume-plates "Nuclear surface area beat nuclear volume on at least four of six plates."
+  from speckles share wins.nuclear_volume / plates > 50%
+claim volume-both "Nuclear surface area beat nuclear volume on mean loss and on a majority of plates."
+  all(volume-error, volume-plates)

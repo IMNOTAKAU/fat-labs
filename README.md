@@ -12,6 +12,7 @@ Research by [IMNOTAKAU](https://github.com/IMNOTAKAU) using [Fat](https://github
 | [006 · Organelle scaling](studies/scaling/README.md) | 202,847 human cells across 412 plates | Only 4 of 12 bulk structures clearly favored proportional over two-thirds scaling on held-out plates. |
 | [007 · Early cell-cycle forecasts](studies/clocks/README.md) | 5,546 human RPE1 cycles across nine wells | First-hour signal shape beat the training mean. The comparison with the median was inconclusive. |
 | [008 · Clone fate](studies/fate/README.md) | 212 paired mouse cell clones | Early gene expression and later family observations both predicted fate. Neither clearly outperformed the other. |
+| [009 · Nuclear speckles](studies/speckles/README.md) | 2,837 cells on six plates reused from 006 | Measured nuclear surface area outperformed both volume rules on all six plates. |
 
 The two mouse analyses share controls. Counts across studies are not additive.
 
@@ -33,6 +34,7 @@ fat run studies/transfer.fat
 fat run studies/scaling.fat
 fat run studies/clocks.fat
 fat run studies/fate.fat
+fat run studies/speckles.fat
 ```
 
 Each definition pins a local metrics snapshot. Add `--lean` with Lean 4.35.0 to check the verdicts. The combined [48-claim collection](studies/fatlib.fat) preserves the original cancer and longevity questions.

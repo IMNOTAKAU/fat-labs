@@ -1,0 +1,35 @@
+fatlib "0.3.0"
+
+source cancer using snapshot
+  url "https://osf.io/squy7/"
+  file "metrics.json" sha256 "cbfea22c6507fb1092824c9263aecf554cd1b8577e6cadee4bf72778a3eb2743"
+  assume "The unit of validation is the original paper. All its effects are held out together."
+  assume "A successful replication here requires a two-sided p-value below 0.05 and agreement in direction. Other definitions are possible."
+  assume "The 19 eligible papers are a selected historical sample. The benchmark is retrospective."
+
+claim rp-smaller "More than 90% of the 97 eligible replication effects were smaller than their originals."
+  from cancer
+  share counts.smaller / counts.positive > 90%
+
+claim rp-majority "A majority of the 97 eligible effects replicated by significance and direction."
+  from cancer
+  share counts.significant_same_direction / counts.positive > 50%
+
+claim rp-score "The two-feature predictor has lower held-out Brier loss than the training-rate baseline."
+  from cancer
+  benchmark.baseline_brier > benchmark.model_brier
+
+claim rp-vs-p "The two-feature predictor has lower held-out loss than the p-only predictor."
+  from cancer
+  benchmark.p_only_brier > benchmark.model_brier
+
+claim rp-unadjusted-vs-p "The two-feature advantage over p-only persists under unadjusted standard errors for internal repeats."
+  from cancer
+  unadjusted_se_sensitivity.p_only_brier > unadjusted_se_sensitivity.model_brier
+
+claim rp-gain "The two-feature predictor improves on baseline, using the approximate paper jackknife interval."
+  from cancer
+  interval benchmark.jackknife_95 above 0
+
+claim rp-consistent "The two-feature predictor beats p-only under both aggregation rules."
+  all(rp-vs-p, rp-unadjusted-vs-p)

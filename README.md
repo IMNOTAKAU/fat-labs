@@ -1,0 +1,35 @@
+# Fat Labs
+
+Research by [IMNOTAKAU](https://github.com/IMNOTAKAU) using [Fat](https://github.com/IMNOTAKAU/fat). Explore the [public findings](https://imnotakau.github.io/fat-atlas/). To start your own experiment, install Fat and run `fat init my-experiment` in a separate directory. You can publish directly from your own GitHub repository.
+
+| Study | Evidence | Primary finding |
+| --- | --- | --- |
+| [001 · Cancer replication](studies/cancer/README.md) | 97 effects across 19 papers | The predictor’s advantage remains uncertain. |
+| [002 · Acarbose](studies/longevity/README.md) | 1,778 mice in two cohorts | Both sexes met the pooled survival rule. |
+| [003 · Control survival](studies/comovement/README.md) | 10,185 controls across 17 cohorts | The 2021 result contradicted the [frozen prediction](studies/comovement/plan.md). |
+
+The two mouse analyses share controls. Counts across studies are not additive.
+
+## Check a finding
+
+Use Python 3.11+ in a fresh virtual environment. The two wheels are pinned by digest. Only Fat is required for the portable studies.
+
+```sh
+python -m pip install -r requirements.txt
+fat run studies/cancer.fat
+fat run studies/longevity.fat
+fat run studies/comovement.fat
+```
+
+Each definition pins a local metrics snapshot. Add `--lean` with Lean 4.35.0 to check the verdicts. The combined [48-claim collection](studies/fatlib.fat) preserves the original cancer and longevity questions.
+
+## Recompute the evidence
+
+```sh
+python replay.py --check
+python -m unittest discover -s tests -v
+```
+
+[replay.py](replay.py) checks the raw data hashes, calls the three local analyses, compares all metrics with the published snapshots, then checks the generated definitions. Integer and string values must agree exactly. Float tolerance is 1e-11 relative and 1e-13 absolute for platform math differences. The pinned snapshots keep portable verification deterministic. To intentionally regenerate outputs from the original `*.source.txt` definitions, use `python replay.py --write` and review the diff. The templates use the historical source adapters and serve as inputs to this script only.
+
+The code originated in [Fat 0.5.0](https://github.com/IMNOTAKAU/fat/tree/v0.5.0). Apache 2.0 covers our code and documentation. Data retain separate terms and citations in each study. Cancer statistics adapt [Errington et al.](https://doi.org/10.7554/eLife.71601) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mouse records derive from [MPD:ITP1](https://phenome.jax.org/projects/ITP1), The Jackson Laboratory, RRID:SCR_003212.

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.ruff_cache/
+*.olean
+*.ilean
+/replay.lean
+/report.json
+/Fatlib.lean
+/fatlib.json

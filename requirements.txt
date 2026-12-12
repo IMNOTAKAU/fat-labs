@@ -1,0 +1,2 @@
+fat-bio @ https://github.com/IMNOTAKAU/fat/releases/download/v0.6.0/fat_bio-0.6.0-py3-none-any.whl#sha256=6e45f0cbe3d0d2baf4a9f15fdd6d0ebb69b78688005f38e4d70e9bc2483d1ca6
+fatlib-bio @ https://github.com/IMNOTAKAU/fatlib/releases/download/v0.1.0/fatlib_bio-0.1.0-py3-none-any.whl#sha256=64e90c12efa59ad63594cf173b8f60d94a6378850facb4cd992ba570c328f5f1

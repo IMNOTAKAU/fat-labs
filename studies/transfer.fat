@@ -1,0 +1,18 @@
+fatlib "third-colony-1"
+
+source transfer using snapshot
+  url "https://allencell.s3.amazonaws.com/aics/nuc-morph-dataset/timelapse_feature_explorer_datasets/full-interphase_dataset/large/manifest.json"
+  file "metrics.json" sha256 "f04acaf87fc359b5d4fec6774e684fa75a64ff1c4a5f4279de04367dd02776fe"
+  assume "This is a third colony in the same study. Pairing uses formation frame and a hash of the track ID. Kinship is unknown."
+  assume "The coefficient and pairing procedure were frozen before opening this movie. All alternative matchings reuse the same movie."
+
+claim transfer-error "The frozen volume rule reduced mean absolute timing error in minutes compared with predicting simultaneous nuclear breakdown."
+  from transfer zero > model
+claim transfer-order "The larger nucleus reached breakdown first in more than half of decisive pairs."
+  from transfer share all_pairs.correct / all_pairs.decisive > 50%
+claim transfer-wide "At gaps of at least 10%, the larger nucleus led in more than half of decisive pairs."
+  from transfer share wide.correct / wide.decisive > 50%
+claim transfer-rematch "Even the smallest reduction in mean absolute error across 100 alternative pairings was positive."
+  from transfer rematch.min > 0
+claim transfer-all "Both directional predictions and the primary timing prediction held in this movie."
+  all(transfer-error, transfer-order, transfer-wide)

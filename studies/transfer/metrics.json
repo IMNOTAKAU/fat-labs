@@ -1,0 +1,37 @@
+{
+  "all_pairs": {
+    "correct": 89,
+    "decisive": 133,
+    "total": 134
+  },
+  "mid": {
+    "correct": 22,
+    "decisive": 40,
+    "total": 40
+  },
+  "missing": 0,
+  "model": 135.076759,
+  "near": {
+    "correct": 21,
+    "decisive": 35,
+    "total": 36
+  },
+  "rematch": {
+    "improved": 100,
+    "max": 35.927338,
+    "median": 28.638906,
+    "min": 19.329372,
+    "total": 100
+  },
+  "slope": 7.871161,
+  "time_ties": 1,
+  "tracks": 402,
+  "unpaired": 134,
+  "volume_ties": 0,
+  "wide": {
+    "correct": 46,
+    "decisive": 58,
+    "total": 58
+  },
+  "zero": 158.320896
+}

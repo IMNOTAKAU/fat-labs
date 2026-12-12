@@ -19,6 +19,14 @@ class TestSisters(unittest.TestCase):
         for k in ["grandmother-both", "confidence-both"]:
             self.assertEqual(verdicts[k], UNKNOWN)
 
+    def test_third_colony(self):
+        study = Path(__file__).resolve().parents[1] / "studies/transfer.fat"
+        results = evaluate(study)["results"]
+        self.assertEqual(len(results), 5)
+        self.assertTrue(all(r["verdict"] == YES for r in results.values()))
+        self.assertEqual(results["transfer-order"]["metrics"]["total"], 133)
+        self.assertEqual(results["transfer-error"]["metrics"], [158.320896, 135.076759])
+
     def test_simulator_label_invariance(self):
         def score(sign):
             return compare(

@@ -8,6 +8,7 @@ Research by [IMNOTAKAU](https://github.com/IMNOTAKAU) using [Fat](https://github
 | [002 · Acarbose](studies/longevity/README.md) | 1,778 mice in two cohorts | Both sexes met the pooled survival rule. |
 | [003 · Control survival](studies/comovement/README.md) | 10,185 controls across 17 cohorts | The 2021 result contradicted the [frozen prediction](studies/comovement/plan.md). |
 | [004 · Sister cells](studies/sisters/README.md) | 257 pairs in two human stem cell colonies | The larger nucleus reached breakdown first in 158 of 251 decisive pairs. |
+| [005 · Third colony](studies/transfer/README.md) | 134 pairs of unknown relatedness | The frozen timing rule reduced mean absolute error from 158 to 135 minutes. |
 
 The two mouse analyses share controls. Counts across studies are not additive.
 
@@ -23,6 +24,7 @@ fat run studies/cancer.fat
 fat run studies/longevity.fat
 fat run studies/comovement.fat
 fat run studies/sisters.fat
+fat run studies/transfer.fat
 ```
 
 Each definition pins a local metrics snapshot. Add `--lean` with Lean 4.35.0 to check the verdicts. The combined [48-claim collection](studies/fatlib.fat) preserves the original cancer and longevity questions.
